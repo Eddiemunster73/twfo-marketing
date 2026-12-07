@@ -28,10 +28,15 @@ It covers these marketing agent jobs (Whiteboard numbering):
 - Mondays at about 6.31am Brisbane time.
 - Skips Mon 21 Dec and Mon 28 Dec 2026 (Christmas close). Runs Mon 4 Jan 2027 to
   set up reopening week.
-- Dry run Mon 14 Dec 2026: email to Chris only.
-- From 14 Dec to 18 Jan: email to Chris and Lorelle.
-- From Tue 20 Jan 2027 (Chris in hospital): email to Lorelle, cc Chris. Lorelle
-  approves posts. Nothing in the run waits on Chris.
+- Mon 14 Dec 2026 (first live run): email to Chris only. Post reviewer chris@.
+- Mon 4 Jan and Mon 11 Jan 2027: email to Chris and Lorelle. Post reviewers
+  chris@ and lorelle@ (either one approves).
+- From Mon 18 Jan 2027 (Chris admitted 19 Jan): email to Lorelle, cc Chris.
+  Post reviewer lorelle@. Nothing in the run waits on Chris.
+
+Today's date decides which line applies. Work it out in Brisbane time before
+anything else. If today is 21 or 28 Dec 2026, write one line "Christmas close,
+no run" and stop: no email, no SMS, no posts.
 
 ## Systems and IDs
 
@@ -169,7 +174,7 @@ Subject: `TWFO Monday marketing brief, w/c [d Mon]`. Short, phone friendly, html
 
 Then send one SMS through Make scenario 8837559 (Marketing Watch SMS to Chris) with
 `{"message": "<text>"}`, under 200 characters, plain ASCII, ending "Detail in
-email. Do not reply to this text." From 20 Jan 2027 skip the SMS (it only reaches
+email. Do not reply to this text." From 18 Jan 2027 skip the SMS (it only reaches
 Chris).
 
 ## Allowed actions
@@ -211,4 +216,4 @@ Three Mondays in a row (14 Dec 2026, 4 Jan 2027, 11 Jan 2027) where:
 
 | Date | Change |
 |---|---|
-| 2026-12-07 | Created. `marketing.calendar` table added and seeded (4 rows). |
+| 2026-12-07 | Created. `marketing.calendar` table added and seeded (4 rows). Who gets what by date set; Christmas close skip rule added. |
