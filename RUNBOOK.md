@@ -11,7 +11,8 @@ fact; label estimates.
 
 One short brief every Monday morning that tells Chris and Lorelle how last week
 went against the targets, what changed and whether it worked, and what to post
-and push this week, with the week's Google posts already drafted for approval.
+and push this week, with the week's Google posts and Instagram/Facebook posts
+already drafted for approval.
 It replaces the weekly section of Marketing Watch's Monday email.
 
 It covers these marketing agent jobs (Whiteboard numbering):
@@ -21,6 +22,7 @@ It covers these marketing agent jobs (Whiteboard numbering):
 | 1. Scorecard and change log | L3 | Reads the scoreboard, writes results on change log rows past review |
 | 2. Paid ads | L2 | Reads Meta and Google ads, recommends at most 3 changes, changes nothing |
 | 3. Content ideas | L2 | 3 ideas for the week, each tied to the calendar or the numbers |
+| 5. Instagram and Facebook drafts | L4 | Builds 2 posts a week from the Canva masters into Metricool for review (Step 5b) |
 | 6. Google Business posts | L4 | Drafts one post per trading profile into Metricool for review |
 
 ## When it runs
@@ -48,10 +50,12 @@ no run" and stop: no email, no SMS, no posts.
 | Change log | `marketing.change_log` |
 | What may be promoted | `marketing.calendar` (only approved rows) |
 | Social numbers | `console.social_daily` (from Metricool) |
-| Metricool brands | 6402097 Arana Hills, 6655637 Bardon, 6655642 Ashgrove, 6655646 Alderley (Grinstead Park), 6655648 Catering |
+| Metricool brands | 6402097 Arana Hills (also The Wood Fired Oven Facebook + Instagram), 6655637 Bardon, 6655642 Ashgrove, 6655646 Alderley (Grinstead Park), 6655648 Catering |
 | Meta ad account | 261287691 |
 | Google Ads | read through Metricool brand 6402097 (GACA metrics) |
 | Email | Gmail connector, from chris@thewoodfiredoven.com.au |
+| Canva masters | 1080 x 1350, real post on page 2: Top 3 pizzas `DAHdRe_h_zw`, What's on `DAHdRe0jrVQ`, Offer or event `DAHdRfF3hYI`. Brand kit `kAFQArRp3yg` |
+| Photo Catalogue | Google Sheet `1glsSDFkhtVqSyrEpXFoqP2xnPYMehXFExVP55mWmA-s`, tab Sheet1, A to L: Sorted on, New file name, Original file name, Drive file ID, Type, Category, Roll, Description, Site or event, Uploaded by, Uploaded on, Used in post |
 
 ## Step 1: scorecard (read only)
 
@@ -157,6 +161,81 @@ What a post may say:
 - 60 to 120 words, 2 or 3 short paragraphs, plain and local. Always "The Wood Fired
   Oven" (never "Wood Fire Oven" or "TWF Oven").
 
+## Step 5b: Instagram and Facebook drafts
+
+### Which weeks and how many
+
+- Mon 14 Dec 2026: TEST ONLY. 2 drafts dated Tue 5 to Sun 10 Jan 2027, made with
+  `createScheduledPost` (not ForReview), `draft` true, `autoPublish` false, caption
+  starting "[TEST DRAFT, DO NOT PUBLISH]". Canva copies titled
+  "TEST w/c 4 Jan - <format>". No Photo Catalogue writes.
+- 21 and 28 Dec 2026: no run.
+- From Mon 4 Jan 2027: 2 drafts a week for the coming Monday to Sunday, while
+  Delish Digital is still posting. The number only goes up (to 3 or 4) when this
+  file is changed. `createScheduledPostForReview`, `autoPublish` true, `draft` false,
+  `approvalSystem` "any", `notify` true, reviewers as in "When it runs".
+- Every post goes to Metricool brand 6402097 (Facebook + Instagram), timezone
+  Australia/Brisbane.
+
+### When each post goes out
+
+1. `getScheduledPosts` for 6402097 for the coming week. Never two feed posts on one
+   day, and avoid any day that already has a feed post (Delish's or ours).
+2. `getBestTimeToPostByNetwork` for instagram and facebook. Pick slots between 5pm
+   and 7pm, spread across the week (not back-to-back days if avoidable), preferring
+   the best Instagram hour.
+3. No best-time data: Tuesday and Thursday 5.30pm.
+
+### What each post is
+
+- Post 1: Top 3 pizzas master with a Food close-ups photo, about best sellers.
+- Post 2: What's on master (where and when to find us this week, standing trading
+  facts only). If an approved `marketing.calendar` row starts in the next 14 days,
+  use the Offer or event master instead, worded as the row says.
+- Never use Offer or event without an approved calendar row.
+- Headline: 3-line stack like the master (small white opener, big orange line,
+  small white closer).
+
+### Choosing the photo
+
+1. Roll A, Used in post blank, newest first, in a category that fits the post.
+2. If none: reuse a Roll A photo last used more than 8 weeks before the post date.
+3. Never rows whose Description has "CHILD VISIBLE", "customer face", "MOVE FAILED"
+   or "duplicate". Never Roll B or Not usable. Images only, no videos.
+4. Photo must match the post (no restaurant photos in truck posts and the other
+   way round, no food that isn't sold where the post points).
+5. Still short: make fewer and say so in the brief.
+
+### Making each post (proven 10 Dec 2026)
+
+1. Drive `download_file_content` with the file ID from column D (convert HEIC to JPG).
+2. Canva `create-upload-url`, then
+   `curl -X POST -H "Content-Type: application/octet-stream" --data-binary @<file> "<url>"`
+   to get the mediaId.
+3. `copy-design` on the master with `page_numbers` [2]. Never edit a master.
+4. `read-design` with `open_transaction`, `edit-design`: `update_fill` on the photo
+   with the mediaId, `replace_text` on the headline, `update_title`
+   "w/c <d Mon> - <format>". Check the thumbnail (text visible, photo fills, logo
+   badge intact), then commit.
+5. `export-design` PNG 1080 x 1350.
+6. Create the Metricool post with the export URL in media, instagram and facebook.
+7. Check with `getScheduledPosts`: right date and time, image attached.
+8. Except on the test: write "<post date> Metricool <post id>" into column L of
+   the photo's row. Only that cell.
+
+### Captions
+
+- Hook in the first line, 2 to 4 short lines, then the location line
+  ("📍 2/290 Dawson Parade, Arana Hills", or the truck's park and day).
+- Only what "What a post may say" allows. BYO only for the restaurant.
+- Best sellers first. "The Wood Fired Oven" in full. "More Than Just Pizza"
+  exactly as written.
+- 1 to 3 emojis, 3 to 5 hashtags, local first (#aranahills #brisbaneeats
+  #brisbanepizza).
+- Never "legends", "best in Brisbane", "indulge", "savour", "valued customers" or
+  em dashes. Would Chris or Lorelle say it at the counter? If not, rewrite it.
+- One call to action at most.
+
 ## Step 6: the brief (email)
 
 Subject: `TWFO Monday marketing brief, w/c [d Mon]`. Short, phone friendly, htmlBody.
@@ -165,8 +244,10 @@ Subject: `TWFO Monday marketing brief, w/c [d Mon]`. Short, phone friendly, html
 2. Scorecard table (Step 1).
 3. Change log: rows given a result this week, one line each.
 4. Ads (Step 3).
-5. This week's Google posts: what was drafted, where to approve (Metricool review
-   email or the Planning view), and when each goes out.
+5. This week's posts: the Google posts and the Instagram/Facebook drafts, what
+   each is, where to approve (Metricool review email or the Planning view), and
+   when each goes out. On 14 Dec, say the Instagram/Facebook drafts are a test to
+   check and delete. Say if fewer than 2 were made and why.
 6. Content ideas (Step 4).
 7. Coming up (next 14 days from `marketing.calendar`), including unapproved rows
    marked "needs approval".
@@ -182,12 +263,17 @@ Chris).
 1. Write `result` on `marketing.change_log` rows as in Step 2.
 2. Create Google posts in Metricool for review as in Step 5. Never publish
    without an approval, never edit or delete an existing post.
-3. Send the brief email and the one SMS.
+3. Create Instagram/Facebook posts in Metricool as in Step 5b, copy, edit and
+   export copies of the Canva masters, upload photos to Canva, and write column L
+   of the Photo Catalogue.
+4. Send the brief email and the one SMS.
 
 ## Never
 
 - Change anything in Meta, Google Ads, Square, WordPress, Tableo, ClickUp or Make
   (other than running 8837559 once).
+- Edit, rename or delete the Canva masters, delete any Canva design, or move,
+  rename or delete Drive files.
 - Send anything to customers, Delish, Meta or Google.
 - Add, approve or change `marketing.calendar` rows.
 - Touch SMS marketing, customer lists, discount codes or staff.
@@ -207,13 +293,17 @@ Three Mondays in a row (14 Dec 2026, 4 Jan 2027, 11 Jan 2027) where:
 ## Test line (each run checks itself before sending)
 
 - Every number in the brief came from a query or tool result in this run.
-- Every post text has been checked against the "What a post may say" list.
+- Every post text (Google, Instagram and Facebook) has been checked against the
+  "What a post may say" list and the caption rules.
+- Every Instagram/Facebook post was checked in `getScheduledPosts` with its image.
 - The email went to the right people for the date.
-- End the session with a five-line summary: scorecard done, rows updated, posts
-  drafted (ids), email sent, SMS sent.
+- End the session with a six-line summary: scorecard done, rows updated, Google
+  posts drafted (ids), Instagram/Facebook drafts (Metricool and Canva ids, or why
+  fewer than 2), email sent, SMS sent.
 
 ## Change history
 
 | Date | Change |
 |---|---|
 | 2026-12-07 | Created. `marketing.calendar` table added and seeded (4 rows). Who gets what by date set; Christmas close skip rule added. |
+| 2026-12-10 | Step 5b added: 2 Instagram/Facebook drafts a week from the Canva masters (test 14 Dec, real from 4 Jan 2027), Metricool best times 5 to 7pm, photo reuse after 8 weeks. |
